@@ -503,9 +503,13 @@ setup_keyboard_target() {
     # Apply TTY / console keymap (single layout only). Values are parsed from
     # installer-provided OSI_KEYBOARD_LAYOUT, so pass them as real positional
     # arguments rather than interpolating into the command string.
-    run_in_target 'echo "KEYMAP=$1" > /etc/vconsole.conf && localectl set-keymap "$1"' \
-      "$vconsole_map" \
-      || log_error "Failed to set console keymap to '${vconsole_map}' — the disk passphrase at boot will use the default layout"
+    # localectl set-keymap writes KEYMAP alone and may rewrite the file, so
+    # call it first, then write the whole file with the XKB fields Plymouth
+    # uses for its early-boot keymap. Values are positional arguments, never
+    # interpolated into the command string.
+    run_in_target 'localectl set-keymap "$1" || true; printf "KEYMAP=%s\nXKBLAYOUT=%s\nXKBMODEL=%s\nXKBVARIANT=%s\nXKBOPTIONS=%s\n" "$1" "$2" "$3" "$4" "$5" > /etc/vconsole.conf' \
+      "$vconsole_map" "$x11_layouts" "$x11_model" "$x11_variant" "$x11_options" \
+      || log_error "Failed to write console keymap to /etc/vconsole.conf — the disk passphrase at boot will use the default layout"
 
     # The Plymouth LUKS prompt uses this keymap (rd.vconsole.keymap + dracut's
     # vconsole module), so a keymap the target does not ship is a real problem:
@@ -707,10 +711,11 @@ set_root_password() {
   fi
 }
 
-# Create Plymouth configuration to set the theme to shani-bgrt.
+# Plymouth theme: shani-osk (shani-settings), the same splash the initramfs
+# draws, so boot, the LUKS prompt and shutdown/reboot look the same.
 setup_plymouth_theme_target() {
-  log_info "Configuring Plymouth theme to bgrt"
-  run_in_target "mkdir -p /etc/plymouth && { echo '[Daemon]'; echo 'Theme=bgrt'; } > /etc/plymouth/plymouthd.conf"
+  log_info "Configuring Plymouth theme to shani-osk"
+  run_in_target "mkdir -p /etc/plymouth && { echo '[Daemon]'; echo 'Theme=shani-osk'; } > /etc/plymouth/plymouthd.conf"
 }
 
 # Function: generate_mok_keys_target
@@ -939,7 +944,7 @@ generate_uki_entry() {
     encryption_params=" rd.luks.uuid=${LUKS_UUID} rd.luks.name=${LUKS_UUID}=${ROOTLABEL} rd.luks.options=${LUKS_UUID}=tpm2-device=auto"
   fi
 
-  local cmdline="quiet splash systemd.volatile=state ro lsm=landlock,lockdown,yama,integrity,apparmor,bpf lockdown=confidentiality panic=10 rootfstype=btrfs rootflags=subvol=@${slot},ro,noatime,compress=zstd,space_cache=v2,autodefrag${encryption_params} root=${rootdev}"
+  local cmdline="quiet splash loglevel=3 rd.udev.log_level=3 udev.log_level=3 rd.systemd.show_status=false systemd.show_status=false vt.global_cursor_default=0 systemd.volatile=state ro lsm=landlock,lockdown,yama,integrity,apparmor,bpf lockdown=confidentiality panic=10 rootfstype=btrfs rootflags=subvol=@${slot},ro,noatime,compress=zstd,space_cache=v2,autodefrag${encryption_params} root=${rootdev}"
 
   # Append keyboard mapping parameter if OSI_KEYBOARD_LAYOUT is provided.
   # Use parse_keyboard_layout to extract the vconsole_map (primary layout only)
@@ -1138,7 +1143,7 @@ generate_loader_conf() {
   # `rename(2)` within one directory is atomic, so the file on the ESP is always
   # either absent or complete. Same reason shani-deploy stages both of its boot
   # entries through a temp before renaming them.
-  run_in_target "mkdir -p /boot/efi/loader && printf 'default ${OS_NAME}-${slot}.conf\ntimeout 5\nconsole-mode max\neditor 0\nauto-entries 0\nbeep 0\n' > /boot/efi/loader/.loader.conf.tmp && mv -f /boot/efi/loader/.loader.conf.tmp /boot/efi/loader/loader.conf"
+  run_in_target "mkdir -p /boot/efi/loader && printf 'default ${OS_NAME}-${slot}.conf\ntimeout menu-hidden\nconsole-mode max\neditor 0\nauto-entries 0\nbeep 0\n' > /boot/efi/loader/.loader.conf.tmp && mv -f /boot/efi/loader/.loader.conf.tmp /boot/efi/loader/loader.conf"
 }
 
 # Helper: _mokutil_stage_via_hash

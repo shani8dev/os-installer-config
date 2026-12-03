@@ -498,9 +498,9 @@ check_label_clash() {
     done < <(sudo blkid -o device -t "LABEL=${label}" 2>/dev/null || true)
   done
   (( ${#clashes[@]} == 0 )) && return 0
-  log_error "Another disk already has a ShaniOS label: ${clashes[*]}"
-  log_error "ShaniOS finds its disks by these labels, so with both connected either one could be used."
-  die "Disconnect that disk (or remove the old ShaniOS install on it), then run the installer again."
+  log_error "Another disk already has a Shani OS label: ${clashes[*]}"
+  log_error "Shani OS finds its disks by these labels, so with both connected either one could be used."
+  die "Disconnect that disk (or remove the old Shani OS install on it), then run the installer again."
 }
 
 # Function: create_filesystems
