@@ -3,7 +3,7 @@
 ## Trust Model
 
 `os-installer-config` provides the `install.sh` and `configure.sh` scripts that
-run once, as root, during a real Shanios OS install. The trust model is:
+run once, as root, during a real Shani OS OS install. The trust model is:
 
 - **Secrets never exposed via argv/ps.** LUKS passphrase is written to a
   `mktemp`-created file (mode 600), passed via `--key-file=` to cryptsetup, then
@@ -31,7 +31,7 @@ run once, as root, during a real Shanios OS install. The trust model is:
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in any Shanios project, please report it
+If you discover a security vulnerability in any Shani OS project, please report it
 responsibly by opening a private security advisory on GitHub.
 
 Please include:
@@ -41,4 +41,4 @@ Please include:
 - Suggested fix (if any)
 
 We will acknowledge receipt within 72 hours and provide a detailed response
-within 7 days. Thank you for helping keep Shanios secure.
+within 7 days. Thank you for helping keep Shani OS secure.

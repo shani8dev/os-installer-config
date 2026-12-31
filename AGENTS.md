@@ -39,7 +39,7 @@ the hits in full; skip the rest.
 ## What this repo is
 
 Distro-specific configuration for GNOME's `os-installer` — the GTK4/
-libadwaita installer framework Shanios ships. `install.sh` partitions and
+libadwaita installer framework Shani OS ships. `install.sh` partitions and
 formats a real disk; `configure.sh` runs once, as root, inside the newly
 installed system. There is no "undo" for a bad partition table or a
 half-configured install — verify accordingly, not like ordinary
@@ -56,7 +56,7 @@ If you haven't seen it work (or fail) for real, it isn't verified.
 ## Test harness: shani-testbed (use it - and improve it, never invent around it)
 
 The ecosystem's real test harness is the sibling repo **`../shani-testbed`**
-(read its `README.md` and `AGENTS.md`). It installs a real ShaniOS image with
+(read its `README.md` and `AGENTS.md`). It installs a real Shani OS image with
 the real installer, boots its slots (`systemd-nspawn`, and UEFI + TPM VMs),
 runs real deploys and rollbacks, drives GUI apps through their accessibility
 tree, and checks web pages in a real headless browser. Every command runs from

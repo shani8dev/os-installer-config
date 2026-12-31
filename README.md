@@ -2,7 +2,7 @@
 
 Distro-specific configuration for the
 [ShaniOS Installer](https://github.com/shani8dev/os-installer) — our fork of
-GNOME's os-installer, the GTK4/libadwaita installer framework Shanios ships
+GNOME's os-installer, the GTK4/libadwaita installer framework Shani OS ships
 (built via the
 [os-installer-git](https://github.com/shani8dev/shani-pkgbuilds/tree/main/os-installer-git)
 PKGBUILD, which builds the fork directly — no patch stack). This repo is
@@ -13,15 +13,15 @@ resulting system looks like on first boot.
 ## `config.yaml`
 
 The installer reads this at startup to decide which pages to show and how
-they behave. Notable Shanios-specific choices, and why:
+they behave. Notable Shani OS-specific choices, and why:
 
 - **`fixed_language: en_US`** — skips the language-selection page entirely;
-  Shanios ships one language per install rather than offering a picker.
+  Shani OS ships one language per install rather than offering a picker.
 - **`skip_region: yes`, `skip_user: yes`** — skip the region (locale/
   timezone/keyboard formats) and user-account pages. Both are deferred to
   **gnome-initial-setup** on first boot instead — `shani-user-setup`
   (in [shani-deploy](https://github.com/shani8dev/shani-deploy)) then syncs
-  the resulting account into Shanios's extra groups.
+  the resulting account into Shani OS's extra groups.
 - **`disk.partition_ok: no`** — only whole-disk installs are offered, never
   an existing partition. Each desktop edition (GNOME/Plasma/COSMIC) ships
   as its own ISO, so there's no in-installer "choose your desktop" step
@@ -39,19 +39,19 @@ they behave. Notable Shanios-specific choices, and why:
   `gen-efi.sh enroll-tpm2` (the installer cannot seal against the installed
   system's final PCRs).
 - **`install_policy`** — not set, so the installer's defaults are used: the
-  ShaniOS labels, btrfs subvolume list, image directory, swapfile path and
+  Shani OS labels, btrfs subvolume list, image directory, swapfile path and
   boot-entry paths. Set a key here only to override one.
-- **`user.min_password_length: 1`** — deliberately unenforced; Shanios
+- **`user.min_password_length: 1`** — deliberately unenforced; Shani OS
   doesn't gate on password strength at install time. (Also governs the
-  root-password field the ShaniOS fork adds, which mirrors this same setting
+  root-password field the Shani OS fork adds, which mirrors this same setting
   for consistency, and is exported as `OSI_MIN_PASSWORD_LENGTH`.)
 - **`internet`** — `connection_required: no` disables the network check so
   offline installs work; `checker_url` sets the probe URL when a check is
   needed.
-- **`welcome_page`** — `logo` points to the Shanios logo, `text` is the
+- **`welcome_page`** — `logo` points to the Shani OS logo, `text` is the
   markdown shown on the welcome screen, and `usage: yes` enables the page.
 - **`disk.min_size: 30`** — minimum target disk size in GB, set to match
-  actual usable space on Shanios's 32GB cards.
+  actual usable space on Shani OS's 32GB cards.
 
 Any config key not listed here that's actually read by the installer keeps
 upstream's default — see os-installer's own `src/core/config.py` for the
