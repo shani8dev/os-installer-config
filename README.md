@@ -1,7 +1,7 @@
 # os-installer-config
 
 Distro-specific configuration for the
-[ShaniOS Installer](https://github.com/shani8dev/os-installer) — our fork of
+[Shani OS Installer](https://github.com/shani8dev/os-installer) — our fork of
 GNOME's os-installer, the GTK4/libadwaita installer framework Shani OS ships
 (built via the
 [os-installer-git](https://github.com/shani8dev/shani-pkgbuilds/tree/main/os-installer-git)
