@@ -332,7 +332,7 @@ looks like; guessing at a subset has produced incomplete test runs before.
 
 ## Garuda Cross-Reference Findings (added 2026-09-17)
 
-Based on a full scan of the garuda clones mapped against shani — **29 repos** (not 34; several user-listed names don't exist — see `../garuda-catalog.md` §Discrepancies). See `../garuda-mapping-analysis.md`, `../deep-analysis.md`, `../shani-catalog.md`, and `../garuda-catalog.md` for full details. garuda-setup-assistant is the most directly comparable repo — both handle first-run installation configuration.
+Based on a full scan of the garuda clones mapped against shani — **29 repos** (not 34; several user-listed names don't exist). garuda-setup-assistant is the most directly comparable repo — both handle first-run installation configuration.
 
 ### 🟡 HIGH: CI/CD gap (shared across ALL repos)
 
@@ -357,17 +357,17 @@ Based on a full scan of the garuda clones mapped against shani — **29 repos** 
 
 ### 🔗 Cross-repo comparison vs garuda-setup-assistant
 
-4. **Setup assistant comparison** — Garuda ships `garuda-setup-assistant`, a Qt-based first-run wizard with multi-language support (16+ languages). This repo's `install.sh`/`configure.sh` are CLI-only, driven by `OSI_*` env vars. Consider a lightweight GUI setup assistant (GTK4, matching shani-cassini's framework) for desktop users — especially valuable for users unfamiliar with command-line installs. This would be a new repo or addition to shani-install-media. See `../garuda-mapping-analysis.md` section 4.5 for the full proposal.
+4. **Setup assistant comparison** — Garuda ships `garuda-setup-assistant`, a Qt-based first-run wizard with multi-language support (16+ languages). This repo's `install.sh`/`configure.sh` are CLI-only, driven by `OSI_*` env vars. Consider a lightweight GUI setup assistant (GTK4, matching shani-cassini's framework) for desktop users — especially valuable for users unfamiliar with command-line installs. This would be a new repo or addition to shani-install-media.
 
 5. **No post-install welcome app** — Garuda has `garuda-welcome` (tips, links, system info, quick actions). Shani has no equivalent. Could be a simple GTK4 app showing shani news, tips, system status, and links to docs/support.
 
 ### 🔍 Re-Scan Findings (2026-09-17)
 
-Re-scanned against `garuda-catalog.md` (29 repos, not 34) and `shani-catalog.md` (16 repos). **Confirmed mapping: `garuda-setup-assistant`** — it EXISTS in `garuda-clones/` as a first-run setup wizard (Shell scripts + Qt QML/JS wizard pages, YAML config, installs to `etc/`/`usr/` share layout via CMake, Transifex translations, GitLab CI, no C++ source, no pkexec policy). Both handle first-run installation configuration. Key difference confirmed: os-installer-config's `install.sh`/`configure.sh` are **CLI-only, driven by `OSI_*` env vars**, while garuda-setup-assistant is a **Qt-based wizard**.
+Re-scanned against the garuda (29 repos, not 34) and shani (16 repos) catalogs. **Confirmed mapping: `garuda-setup-assistant`** — it EXISTS in `garuda-clones/` as a first-run setup wizard (Shell scripts + Qt QML/JS wizard pages, YAML config, installs to `etc/`/`usr/` share layout via CMake, Transifex translations, GitLab CI, no C++ source, no pkexec policy). Both handle first-run installation configuration. Key difference confirmed: os-installer-config's `install.sh`/`configure.sh` are **CLI-only, driven by `OSI_*` env vars**, while garuda-setup-assistant is a **Qt-based wizard**.
 
 **New gaps from the garuda side:**
 1. **Qt GUI wizard gap** — garuda-setup-assistant ships a Qt-based first-run wizard; os-installer-config has no GUI at all (CLI-only `OSI_*` env vars). A GUI would need to be GTK4 (matching `shani-cassini`'s framework), not Qt — see the existing finding #4 above.
-2. **Translation breadth** — garuda-setup-assistant uses Transifex with 16+ languages; os-installer-config has only `de_DE` and `en_US` `.po` files (confirmed in `shani-catalog.md` §9).
+2. **Translation breadth** — garuda-setup-assistant uses Transifex with 16+ languages; os-installer-config has only `de_DE` and `en_US` `.po` files.
 3. **CI workflows (gap closing)** — garuda-setup-assistant has GitLab CI; os-installer-config now has `.github/workflows/ci.yml` (2026-09-18: bash -n, validator, translation-extraction sync check).
 4. **No post-install welcome app** — garuda ships `garuda-welcome` (tips, links, system info, quick actions); shani has no equivalent (existing finding #5 above, still true).
 5. **No boot-repair/assistant tooling** — garuda has `garuda-boot-options` and `garuda-boot-repair` (Qt GUIs for bootloader/kernel-parameter management); shani's boot management lives inside `shani-deploy`'s CLI scripts with no GUI surface.
@@ -381,7 +381,7 @@ Re-scanned against `garuda-catalog.md` (29 repos, not 34) and `shani-catalog.md`
 
 ### 📋 Implementation Roadmap (2026-09-17)
 
-Implementation priorities are per `../IMPLEMENTATION-ROADMAP.md` (master roadmap for the whole shani ecosystem).
+Priorities come from the 2026-09-17 ecosystem roadmap. The survey and roadmap files behind this section are no longer kept; the findings stand as recorded then.
 
 1. **YAML validation pattern (DONE).** `scripts/validate-config.sh` built: REPO_DIR derived from `BASH_SOURCE` (no hardcoded paths), required-field checks for `distribution_name`, `scripts.install`, `scripts.configure`, unknown top-level key warnings. Runs in CI on every push/PR.
 
